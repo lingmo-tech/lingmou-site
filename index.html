@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>零眸记录仪 · 让每一程都有据可查</title>
+<meta name="description" content="零眸记录仪官方下载 —— 23款舒享版 C11 专属，四路记录 / 转向补盲 / 哨兵模式 / 千里眼远程查看">
+<style>
+  :root{
+    --bg:#070b14; --bg2:#0e1424; --card:#121a2c; --card2:#161f34; --line:#24304a;
+    --txt:#eaf0fb; --sub:#97a4c0; --mute:#6d7a97;
+    --accent:#5ce0c8; --accent2:#4a9dff; --accent3:#b98bff;
+    --gold:#f5c872; --warn:#ffb648; --danger:#ff6b6b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* 背景光晕 */
+  body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(760px 420px at 12% 4%,rgba(74,157,255,.12),transparent 65%),
+      radial-gradient(680px 400px at 88% 16%,rgba(92,224,200,.1),transparent 65%),
+      radial-gradient(620px 400px at 50% 92%,rgba(185,139,255,.08),transparent 65%);}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(7,11,20,.82);backdrop-filter:blur(16px);border-bottom:1px solid rgba(36,48,74,.7)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:.3px}
+  .brand .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#06121c;font-weight:900;font-size:17px;box-shadow:0 4px 18px rgba(92,224,200,.28)}
+  .nav-links{display:flex;gap:26px;font-size:14px;color:var(--sub)}
+  .nav-links a:hover{color:var(--accent)}
+  .nav a.btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06121c;font-weight:800;padding:10px 20px;border-radius:10px;font-size:14px;box-shadow:0 6px 20px rgba(92,224,200,.22)}
+  .nav a.btn:hover{filter:brightness(1.1)}
+
+  /* HERO */
+  .hero{position:relative;padding:78px 24px 34px;text-align:center}
+  .hero .tag{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--accent);border:1px solid rgba(92,224,200,.35);background:rgba(92,224,200,.07);padding:6px 16px;border-radius:99px;margin-bottom:24px}
+  .hero .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+  .hero h1{font-size:clamp(36px,6vw,60px);line-height:1.15;font-weight:850;letter-spacing:-1.5px}
+  .hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--accent),var(--accent2) 55%,var(--accent3));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.sub{color:var(--sub);max-width:660px;margin:20px auto 0;font-size:16px}
+  .hero .fit{margin-top:16px;font-size:13px;color:var(--gold)}
+  .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .btn-main{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06121c;font-weight:800;font-size:16px;padding:14px 30px;border-radius:12px;box-shadow:0 10px 30px rgba(92,224,200,.2)}
+  .btn-main:hover{filter:brightness(1.1);transform:translateY(-1px)}
+  .btn-ghost{border:1px solid var(--line);color:var(--txt);font-weight:600;font-size:15px;padding:14px 26px;border-radius:12px;background:rgba(255,255,255,.02)}
+  .btn-ghost:hover{border-color:var(--accent2)}
+
+  /* 主视觉 */
+  .showcase{margin:26px auto 0;max-width:900px;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.55);position:relative;background:#000}
+  .showcase img{width:100%;height:auto}
+  .showcase .cap{position:absolute;left:0;bottom:0;right:0;padding:22px 24px;background:linear-gradient(transparent,rgba(4,7,13,.92));font-size:13px;color:var(--sub)}
+  .showcase .cap b{color:var(--txt)}
+
+  section{padding:56px 0}
+  .sec-head{text-align:center;margin-bottom:36px}
+  .sec-head .kicker{font-size:12px;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:8px}
+  .sec-head h2{font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:-.6px}
+  .sec-head p{color:var(--sub);margin-top:10px;font-size:15px}
+
+  /* 功能卡 */
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .feature{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:26px;transition:.25s;position:relative;overflow:hidden}
+  .feature:hover{border-color:rgba(92,224,200,.5);transform:translateY(-3px)}
+  .feature .ic{width:44px;height:44px;border-radius:12px;background:rgba(92,224,200,.1);display:grid;place-items:center;font-size:21px;margin-bottom:16px}
+  .feature h3{font-size:17px;margin-bottom:8px}
+  .feature p{color:var(--sub);font-size:13.5px}
+  .feature.qly .ic{background:rgba(185,139,255,.12)}
+  .feature.qly:hover{border-color:rgba(185,139,255,.5)}
+
+  /* 图廊 */
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);position:relative}
+  .shot img{width:100%;aspect-ratio:16/9;object-fit:cover}
+  .shot .lbl{position:absolute;left:12px;top:12px;background:rgba(4,7,13,.72);backdrop-filter:blur(6px);border:1px solid var(--line);padding:4px 10px;border-radius:6px;font-size:12px;color:var(--txt)}
+  .shot.wide{grid-column:1/-1}
+
+  /* 版本卡 */
+  .ver-card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .ver-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:22px}
+  .ver-top .left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .ver-top .v{font-size:36px;font-weight:850;letter-spacing:-1px}
+  .badge{background:rgba(92,224,200,.14);color:var(--accent);font-size:12px;padding:4px 11px;border-radius:6px;border:1px solid rgba(92,224,200,.3)}
+  .ver-top .date{color:var(--mute);font-size:13px}
+  .dl-row{display:flex;gap:12px;flex-wrap:wrap}
+  .dl-primary{flex:1;min-width:240px;text-align:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06121c;font-weight:800;font-size:17px;padding:16px;border-radius:12px}
+  .dl-primary:hover{filter:brightness(1.08)}
+  .dl-secondary{background:var(--bg2);border:1px solid var(--line);color:var(--txt);font-weight:600;padding:16px 22px;border-radius:12px;font-size:14px}
+  .dl-secondary:hover{border-color:var(--accent2)}
+  .meta{display:flex;gap:20px;flex-wrap:wrap;color:var(--sub);font-size:12.5px;margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+  .meta b{color:var(--txt);font-weight:600}
+  .sha{word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--mute);margin-top:9px;line-height:1.55}
+  .sha span{color:var(--accent)}
+
+  /* 适配 + 步骤 */
+  .two-col{display:grid;grid-template-columns:1fr 1.2fr;gap:20px}
+  .panel{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:28px}
+  .panel h3{font-size:19px;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+  .fit-item{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .fit-item:last-child{border-bottom:none}
+  .fit-item .yes{color:var(--accent);font-weight:800}
+  .fit-item .no{color:var(--danger);font-weight:800}
+  .fit-item span.t{color:var(--sub)}
+
+  .steps{counter-reset:step}
+  .step{position:relative;padding:0 0 22px 46px;counter-increment:step}
+  .step:before{content:counter(step);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:9px;background:rgba(92,224,200,.12);border:1px solid rgba(92,224,200,.35);color:var(--accent);font-weight:800;font-size:14px;display:grid;place-items:center}
+  .step:after{content:"";position:absolute;left:14px;top:34px;bottom:4px;width:1px;background:var(--line)}
+  .step:last-child:after{display:none}
+  .step h4{font-size:15.5px;margin-bottom:4px}
+  .step p{color:var(--sub);font-size:13.5px}
+  .step .hl{color:var(--gold);font-weight:700}
+  .step .qq{color:var(--accent2);font-weight:700}
+  .pay-note{margin-top:6px;background:rgba(245,200,114,.08);border:1px solid rgba(245,200,114,.3);color:var(--gold);border-radius:10px;padding:12px 15px;font-size:13px}
+
+  .warn{background:rgba(255,182,72,.09);border:1px solid rgba(255,182,72,.35);color:var(--warn);border-radius:12px;padding:15px 18px;font-size:13.5px;margin-top:18px}
+
+  /* 零控 App */
+  .companion{background:linear-gradient(135deg,rgba(74,157,255,.13),rgba(92,224,200,.07));border:1px solid rgba(74,157,255,.32);border-radius:20px;padding:32px;margin-bottom:20px}
+  .companion h3{font-size:22px;margin-bottom:10px;background:linear-gradient(120deg,var(--accent2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .companion .lead{color:var(--sub);font-size:14.5px;max-width:800px}
+  .chain{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:24px 0}
+  .chain .node{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:13.5px;font-weight:600}
+  .chain .node.hl{border-color:rgba(74,157,255,.5);color:var(--accent2)}
+  .chain .arrow{color:var(--mute);font-size:16px}
+  .companion-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .companion-grid div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;font-size:13.5px;color:var(--sub)}
+  .companion-grid b{display:block;color:var(--txt);font-size:15px;margin-bottom:6px}
+  .app-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;font-size:12.5px;color:var(--mute)}
+  .app-meta b{color:var(--sub)}
+
+  /* 千里眼 */
+  .qly-hero{background:linear-gradient(135deg,rgba(185,139,255,.14),rgba(74,157,255,.08));border:1px solid rgba(185,139,255,.3);border-radius:20px;padding:32px;margin-bottom:20px}
+  .qly-hero h3{font-size:22px;margin-bottom:10px;background:linear-gradient(120deg,var(--accent3),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .qly-hero p{color:var(--sub);font-size:14.5px;max-width:760px}
+  .qly-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  .qly-grid div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;font-size:13.5px;color:var(--sub)}
+  .qly-grid b{display:block;color:var(--txt);font-size:15px;margin-bottom:6px}
+  .qly-shots{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:20px 0}
+  .qly-shots figure{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0}
+  .qly-shots figure img{width:100%;display:block}
+  .qly-shots figcaption{padding:11px 14px;font-size:13px;color:var(--sub);border-top:1px solid var(--line)}
+  .qly-shots figcaption b{color:var(--txt)}
+
+  footer{border-top:1px solid var(--line);padding:30px 24px 44px;text-align:center;color:var(--mute);font-size:13px}
+  footer a{color:var(--accent)}
+
+  @media(max-width:760px){
+    .nav-links{display:none}
+    .gallery{grid-template-columns:1fr}
+    .two-col{grid-template-columns:1fr}
+    .hero{padding-top:56px}
+    section{padding:44px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand"><span class="logo">零</span> 零眸记录仪</div>
+    <nav class="nav-links">
+      <a href="#features">功能</a>
+      <a href="#gallery">实机画面</a>
+      <a href="#companion">零控 App</a>
+      <a href="#qly">千里眼</a>
+      <a href="#guide">使用说明</a>
+    </nav>
+    <a class="btn" href="#download">下载 APK</a>
+  </div>
+</header>
+
+<div class="hero">
+  <span class="tag"><span class="dot"></span> 专属适配 · 持续更新</span>
+  <h1>让每一程 <em>都有据可查</em></h1>
+  <p class="sub">四路行车记录、转向补盲影像、哨兵守护与手机千里眼。<br>为你的 C11 装上真正的「第三只眼」。</p>
+  <div class="fit">✦ 仅适配 2023 款 零跑 C11 · 舒享版 ✦</div>
+  <div class="hero-actions">
+    <a class="btn-main" href="#download">⬇ 下载安装包</a>
+    <a class="btn-ghost" href="#guide">查看使用说明</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="showcase">
+    <img src="shots/main.jpg" alt="零眸记录仪车机主界面实机截图">
+    <div class="cap"><b>实机主界面</b> · 录制 / 回放 / 选 U 盘 / 日志，一屏掌握</div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Core Features</div>
+      <h2>为真实用车场景而生</h2>
+      <p>不是花哨的功能堆砌，每一个都对应车主真实遇到的痛点。</p>
+    </div>
+    <div class="features">
+      <div class="feature"><div class="ic">🎥</div><h3>四路同步记录</h3><p>前、后、左、右四路同时录制，循环覆盖不漏秒，关键片段随时回放。</p></div>
+      <div class="feature"><div class="ic">💡</div><h3>转向补盲影像</h3><p>打灯自动弹出对应侧画面，支持手势拖动、双指缩放，松手即记住调整。</p></div>
+      <div class="feature"><div class="ic">🛡️</div><h3>哨兵守护</h3><p>离车后持续照看，异常自动记录并推送提醒，配合 AI 识别可疑目标。</p></div>
+      <div class="feature qly"><div class="ic">👁️</div><h3>千里眼远程查看</h3><p>手机实时查看车周四路画面，异地也能远程取录像和照片。</p></div>
+      <div class="feature"><div class="ic">🎚️</div><h3>帧率三档可调</h3><p>25 / 20 / 15 fps 自由切换，低档位可明显降低四路负载。</p></div>
+      <div class="feature"><div class="ic">📱</div><h3>车机互联</h3><p>手机扫码绑定车辆，远程查看状态、导出取证包与日志。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Real Shots</div>
+      <h2>实机画面</h2>
+      <p>以下均为车机实拍，非渲染效果图。</p>
+    </div>
+    <div class="gallery">
+      <div class="shot"><img src="shots/front.jpg" alt="前视"><span class="lbl">前置 · 广角</span></div>
+      <div class="shot"><img src="shots/rear.jpg" alt="后视"><span class="lbl">后置 · 广角</span></div>
+      <div class="shot"><img src="shots/left.jpg" alt="左视"><span class="lbl">左视 · 补盲</span></div>
+      <div class="shot"><img src="shots/right.jpg" alt="右视"><span class="lbl">右视 · 补盲</span></div>
+      <div class="shot wide"><img src="shots/night.jpg" alt="夜间录制"><span class="lbl">夜间实录 · 带时间戳</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Download</div>
+      <h2>下载安装</h2>
+    </div>
+    <div class="ver-card">
+      <div class="ver-top">
+        <div class="left"><span class="v">v4.22</span><span class="badge">当前版本</span></div>
+        <span class="date">发布于 2026-11-22</span>
+      </div>
+      <div class="dl-row">
+        <a class="dl-primary" href="https://lingmou-fw.liuyun.host/fw/20261122-212942-uq9c76-lingmou_dvr_4.22.apk">⬇ 下载安装包（16.3 MB）</a>
+        <a class="dl-secondary" href="https://lingmou-fw.liuyun.host/list.json">版本清单</a>
+      </div>
+      <div class="meta">
+        <div>包名 <b>com.lingmou.dvr</b></div>
+        <div>大小 <b>16,311,540 字节</b></div>
+        <div>签名 <b>零眸官方证书</b></div>
+      </div>
+      <div class="sha">SHA-256：<span>3d855e0d78e3fb41bd08214e56ae0500280bfa2f58aa414ea0c20cdf04eccab8</span></div>
+      <div class="warn">⚠️ 在微信里打开本页，请点右上角「···」→「在浏览器中打开」，否则安卓会拦截 APK 下载。</div>
+    </div>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Getting Started</div>
+      <h2>从安装到上路</h2>
+      <p>按顺序做完这四步，补盲和千里眼才能正常工作。</p>
+    </div>
+    <div class="two-col">
+      <div class="panel">
+        <h3>✦ 适配范围</h3>
+        <div class="fit-item"><span class="yes">✓</span><div><b>2023 款 零跑 C11 · 舒享版</b><br><span class="t">已实车验证的完整车型</span></div></div>
+        <div class="fit-item"><span class="no">✕</span><div><b>其他年款 / 配置</b><br><span class="t">相机通道与原厂框架不同，暂不支持</span></div></div>
+        <div class="fit-item"><span class="no">✕</span><div><b>高配带原厂 360 车型</b><br><span class="t">无独立四路鱼眼输入，无法取流</span></div></div>
+        <div class="pay-note">不确定自己的车型？对照行驶证与车机「设置 → 关于本车」确认年款与配置后再安装。</div>
+      </div>
+
+      <div class="panel">
+        <h3>📋 使用说明</h3>
+        <div class="steps">
+          <div class="step">
+            <h4>安装 APK 并开通授权</h4>
+            <p>下载安装后，先付款 <span class="hl">68 元</span>，加 QQ 群 <span class="qq">668906472</span>，找群主开通授权，否则功能无法使用。</p>
+          </div>
+          <div class="step">
+            <h4>在设置里绑定 U 盘</h4>
+            <p>进入软件「设置」，选择并绑定用于录像的 U 盘（建议 FAT32 格式、插在车机常驻）。绑定成功后回到主页。</p>
+          </div>
+          <div class="step">
+            <h4>开启日志权限</h4>
+            <p>补盲功能依赖系统日志读取来捕捉转向灯信号，请按提示<span class="hl">授予软件「日志权限 / 读取系统日志」</span>，否则打灯不会弹出补盲画面。</p>
+          </div>
+          <div class="step">
+            <h4>点击「开始录制」上路</h4>
+            <p>主页点红色「开始录制」按钮即可。安装手机端零控 App 并开启「锁车自动开哨兵」，离车后车机不断电、录制不中断、异常自动推送提醒；需要看车时绑定手机即可用千里眼。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="companion">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Companion App</div>
+      <h2>搭配「零控」App 使用</h2>
+      <p>车机端负责录制，手机端负责触发哨兵与接收提醒，两者缺一不可。</p>
+    </div>
+    <div class="companion">
+      <h3>锁车即布防 · 车机不断电 · 录制不中断</h3>
+      <p class="lead">零控 App 的「锁车自动开哨兵」会在 App 锁车并确认锁好后，自动下发哨兵指令让车机保持不断电。这样零眸记录仪才能在离车后持续录制，异常时把提醒推送到手机。若车机断电，录制与哨兵提醒都会随之中断。</p>
+      <div class="chain">
+        <span class="node">App 锁车</span><span class="arrow">→</span>
+        <span class="node">7 秒后复查确认锁好</span><span class="arrow">→</span>
+        <span class="node hl">自动开启哨兵 · 车机不断电</span><span class="arrow">→</span>
+        <span class="node">零眸持续录制 + 手机收提醒</span>
+      </div>
+      <div class="companion-grid">
+        <div><b>锁车自动开哨兵</b>用 App 锁车并确认后自动布防，解锁自动撤防；实体钥匙锁车不触发。</div>
+        <div><b>保证车机不断电</b>哨兵武装后车机维持供电，是离车后不间断录制的前提。</div>
+        <div><b>哨兵提醒推送</b>异常触发时手机端收到提醒，点开即可联动千里眼查看现场。</div>
+        <div><b>手机需联网</b>锁车那一刻手机保持联网，布防指令才发得出去。</div>
+      </div>
+      <div class="app-meta">
+        <span>应用：<b>零控 · 个人版</b></span>
+        <span>版本：<b>v2.6.43</b></span>
+        <span>包名：<b>com.leapcontrol.personal</b></span>
+      </div>
+    </div>
+    <div class="warn">零控 App 需另行安装，并与零眸使用同一套车机互联绑定。获取方式见文末 QQ 群。</div>
+  </div>
+</section>
+
+<section id="qly">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Clairvoyance</div>
+      <h2>千里眼 · 远程看车</h2>
+    </div>
+    <div class="qly-hero">
+      <h3>人在远处，车在眼前</h3>
+      <p>车机把前 / 后 / 左 / 右四路预览帧主动推送到手机，手机端即可实时查看车辆四周画面；离开车之后，也能远程调取录像与照片。适合停车场找车、离车后查看周边情况。</p>
+    </div>
+    <div class="qly-shots">
+      <figure><img src="shots/qly_right.jpg" alt="千里眼远程查看右侧实时画面"><figcaption><b>远程查看 · 右侧</b> · 车模方位指示 / 四宫格切换 / 鸣笛·喊话</figcaption></figure>
+      <figure><img src="shots/qly_rear.jpg" alt="千里眼远程查看车尾实时画面"><figcaption><b>远程查看 · 车尾</b> · 夜间实景 / 已连接状态 / 实时时间戳</figcaption></figure>
+    </div>
+    <div class="qly-grid">
+      <div><b>四路实时</b>手机远程同时查看前后左右四路实时画面。</div>
+      <div><b>远程取片</b>不在车边也能调取录像与抓拍照片。</div>
+      <div><b>哨兵联动</b>异常触发推送提醒，点开即可查看现场。</div>
+      <div><b>扫码绑定</b>设置内扫码绑定车辆，一车一码防串台。</div>
+      <div><b>车模方位</b>界面上车模高亮当前查看的摄像头方向。</div>
+      <div><b>远程喊话</b>提供鸣笛与喊话按钮，远程提醒周边人员。</div>
+    </div>
+    <div class="warn">千里眼依赖车机与手机同时在线，并需完成账号绑定与授权开通；弱网环境下预览帧率会自动降低。以上为实机截图，已隐去调试信息。</div>
+  </div>
+</section>
+
+<footer>
+  零眸记录仪 · 仅适配 2023 款零跑 C11 舒享版 · 个人车机 DIY 项目<br>
+  授权咨询 QQ 群 <a href="https://lingmou.us.cc">668906472</a> · 官网 <a href="https://lingmou.us.cc">lingmou.us.cc</a>
+</footer>
+
+</body>
+</html>
